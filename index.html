@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VED Intelligence Platform — Dmitry Skobtsov</title>
+  <meta name="description" content="VED Intelligence Platform — Dmitry Skobtsov. Портфолио проектов ВЭД: автоматизация, импорт, экспорт, отраслевая аналитика.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sheet">
+    <!-- ═══ MASTHEAD (FT BROADSHEET HEADER) ═══ -->
+    <header class="masthead">
+      <div class="mast-top">
+        <div class="mast-top-l">
+          <span data-i18n="mast.loc">Moscow, Russia</span>
+          <span class="mast-dot">·</span>
+          <span id="header-date">—</span>
+          <span class="mast-dot">·</span>
+          <span class="ver-pill" data-i18n="mast.edition">PORTFOLIO EDITION</span>
+        </div>
+        <div class="mast-top-r">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
+            <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <span class="live-clock" title="MSK">
+            <span class="live-pulse"></span>
+            <span id="live-time">--:--:--</span>
+          </span>
+          <button class="cal-btn" id="cal-toggle" type="button" aria-expanded="false">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1.5" y="2.5" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M1.5 6H14.5M5 1.5V3.5M11 1.5V3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span id="cal-btn-label">—</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mast-main">
+        <div class="mast-author">
+          <strong data-i18n="mast.name">Dmitry Skobtsov</strong>
+          <span data-i18n="mast.role">Senior FEA Specialist · Import · Export · Automation</span>
+        </div>
+        <h1 class="mast-title">VED <em>Intelligence</em> Platform</h1>
+        <div class="mast-edition">
+          <b data-i18n="mast.sub1">Аналитика, рынки и автоматизация ВЭД</b>
+          <span data-i18n="mast.sub2">Расчёты движения товара между странами</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Floating Calendar Popover -->
+    <div class="cal-pop" id="cal-pop" role="dialog" aria-label="Календарь">
+      <div class="cal-hd">
+        <b id="cal-month-title">—</b>
+        <div class="cal-nav">
+          <button type="button" id="cal-prev" title="‹">‹</button>
+          <button type="button" id="cal-today" title="•">•</button>
+          <button type="button" id="cal-next" title="›">›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+
+    <!-- ═══ FILTER & KPI RIBBON ═══ -->
+    <section class="ribbon" aria-label="Фильтры и сводка">
+      <div class="filters" id="filter-bar">
+        <span class="f-lbl" data-i18n="filter.dirLabel">Направление:</span>
+        <button type="button" class="f-btn on" data-filter="all">
+          <span data-i18n="filter.all">Все</span> <span class="cnt">12</span>
+        </button>
+        <button type="button" class="f-btn auto" data-filter="dir:auto">
+          <span data-i18n="filter.auto">Автоматизация ВЭД</span> <span class="cnt">1</span>
+        </button>
+        <button type="button" class="f-btn imp" data-filter="dir:import">
+          <span data-i18n="filter.import">Импорт</span> <span class="cnt">4</span>
+        </button>
+        <button type="button" class="f-btn exp" data-filter="dir:export">
+          <span data-i18n="filter.export">Экспорт</span> <span class="cnt">7</span>
+        </button>
+        <span class="f-sep"></span>
+        <span class="f-lbl" data-i18n="filter.secLabel">Отрасль:</span>
+        <button type="button" class="f-btn" data-filter="sec:b2b">
+          <span data-i18n="filter.b2b">Пром. / B2B</span> <span class="cnt">4</span>
+        </button>
+        <button type="button" class="f-btn" data-filter="sec:fmcg">
+          <span data-i18n="filter.fmcg">FMCG / Сырьё</span> <span class="cnt">8</span>
+        </button>
+        <span class="f-sep"></span>
+        <input class="f-search" id="search-input" type="search" placeholder="Поиск: аргон, HS 7202, CN..." aria-label="Поиск по проектам">
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><b id="kpi-proj">12</b><span data-i18n="kpi.projects">проектов</span></div>
+        <div class="kpi"><b id="kpi-reports">36</b><span data-i18n="kpi.reports">документов</span></div>
+        <div class="kpi"><b>15+</b><span data-i18n="kpi.markets">рынков</span></div>
+        <div class="kpi"><b>11</b><span data-i18n="kpi.hs">групп ТН ВЭД</span></div>
+      </div>
+    </section>
+
+    <!-- ═══ MAIN 2-COLUMN BROADSHEET BODY ═══ -->
+    <main class="body-grid">
+      <!-- LEFT: MATRIX TABLE -->
+      <section class="col-panel">
+        <div class="sec-hd">
+          <h2 data-i18n="sec.matrix">Матрица проектов и аналитических пакетов</h2>
+          <span class="sub" id="matrix-counter">—</span>
+        </div>
+
+        <div class="matrix-wrap">
+          <div class="matrix-scroll">
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th class="c-proj" data-i18n="th.product">Отрасль · Продукт · HS Code</th>
+                  <th class="c-desc" data-i18n="th.markets">Рынки · Абстракт · Юр. лицо</th>
+                  <th class="c-open" data-i18n="th.dashboard">Дашборд</th>
+                  <th class="c-pdfs" data-i18n="th.docs">Документы (промо-код)</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: VISUAL COMPETENCY MAP + STRUCTURED SPECIFICATION -->
+      <aside class="col-panel col-right">
+        <div class="sec-hd">
+          <h2 data-i18n="sec.map">Визуальная карта компетенций</h2>
+          <span class="sub" data-i18n="sec.mapSub">Направления ↔ Отрасли ↔ Темы ВЭД</span>
+        </div>
+
+        <div class="map-card">
+          <div class="map-note">
+            <span id="map-hint" data-i18n="map.hint">Клик по узлу фильтрует проекты · клик по строке закрепляет срез</span>
+            <button class="map-reset" id="map-reset" type="button" data-i18n="map.reset">Сбросить выбор</button>
+          </div>
+          <div class="svg-box" id="svg-box"></div>
+        </div>
+
+        <div class="insight-card">
+          <div class="ins-top">
+            <div class="ins-head">
+              <b id="ins-title">—</b>
+              <span id="ins-badge">—</span>
+            </div>
+            <div class="spec-rows" id="spec-rows"></div>
+          </div>
+          <div class="ins-focus" id="ins-focus"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ═══ FOOTER (FT BROADSHEET) ═══ -->
+    <footer class="footer">
+      <div class="footer-l">
+        <strong>© 2026 Dmitry Skobtsov · VED Intelligence Platform</strong> · <span data-i18n="footer.rights">Аналитика ВЭД, расчёты движения товара и автоматизация</span>
+      </div>
+      <div class="footer-r">
+        <a href="mailto:dimasko@gmail.com">dimasko@gmail.com</a>
+        <a href="https://t.me/dimasko" target="_blank" rel="noopener">t.me/dimasko</a>
+        <a href="tel:+79199903500">+7 919 990-35-00</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
