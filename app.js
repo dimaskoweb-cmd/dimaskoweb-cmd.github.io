@@ -60,6 +60,7 @@
       promoLockedTitle: 'Введите промо-код для активации скачивания',
       docNames: { markets: 'Рынки', strategy: 'Стратегия', importers: 'Импортёры', factories: 'Заводы', exhib: 'Выставки' },
       sampleNote: 'Каталог образцов для байеров · PDF-заявка',
+      demoAdminNote: 'Файлы ИТ (2) и синхронизация: только admin (недоступно в preview / vip)',
       emptyMatrix: 'Нет проектов по заданному фильтру или поиску. Нажмите «Сбросить выбор».',
 
       mapCols: ['НАПРАВЛЕНИЯ', 'ОТРАСЛИ', 'ТЕМЫ ВЭД'],
@@ -148,6 +149,7 @@
       promoLockedTitle: '请输入激活码以启用下载',
       docNames: { markets: '市场', strategy: '策略', importers: '进口商', factories: '工厂', exhib: '展会' },
       sampleNote: '海外采购商样品目录 · 支持生成 PDF 申请单',
+      demoAdminNote: 'IT 文件（2份）与公司数据同步：仅限 admin（preview / vip 不可用）',
       emptyMatrix: '当前筛选条件下无匹配项目，请点击“重置筛选”。',
 
       mapCols: ['业务方向', '所属行业', '核心能力'],
@@ -226,6 +228,7 @@
       promoLockedTitle: 'Enter promo code to unlock downloads',
       docNames: { markets: 'Markets', strategy: 'Strategy', importers: 'Importers', factories: 'Factories', exhib: 'Exhibitions' },
       sampleNote: 'B2B sample showcase for buyers · PDF request form',
+      demoAdminNote: 'IT files (2) & company sync: admin only (unavailable in preview / vip)',
       emptyMatrix: 'No projects match the current filter. Click "Reset filter".',
 
       mapCols: ['TRACKS', 'SECTORS', 'DOMAINS'],
@@ -1101,9 +1104,9 @@
 
       docsHtml = `<div class="docs-box">${promoControl}<div class="pdf-group">${buttonsHtml}</div></div>`;
     } else if (p.demoQuick) {
-      docsHtml = `<div class="alt-links">${p.demoQuick.map(q =>
+      docsHtml = `<div class="docs-box"><div class="alt-links">${p.demoQuick.map(q =>
         `<a class="mini-link" href="${q.url}" target="_blank" rel="noopener">${q.label[currentLang]}</a>`
-      ).join('')}</div>`;
+      ).join('')}</div><div class="mini-note">🔒 ${L.demoAdminNote}</div></div>`;
     } else {
       docsHtml = `<div class="mini-note">${L.sampleNote}</div>`;
     }
